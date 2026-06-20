@@ -3,21 +3,30 @@ using Utils.Singleton;
 
 public class SpinningTopController : Singleton<SpinningTopController>
 {
+    [Header("Centripetal Force")]
+    [SerializeField] private float _centripetalPullIntensity;
+    [SerializeField] private Transform _arenaCenter;
+
+    [Header("Movement")]
     [SerializeField] private Vector2 _direction;
+    [SerializeField] private float _maxSpeed;
     [SerializeField] private float _speed;
-    [SerializeField]private bool _canMove;
+    [SerializeField] private bool _canMove;
 
     private Rigidbody2D _rb;
+    [SerializeField] private bool _isOnWall;
 
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+        _isOnWall = false;
         _canMove = true;
     }
 
     void Start()
     {
-        _direction = RandomDirection(true, Vector2.zero);
+        Vector2 randomDir = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
+        _rb.linearVelocity = randomDir * (_maxSpeed * 0.5f);
     }
 
     void FixedUpdate()
@@ -25,29 +34,78 @@ public class SpinningTopController : Singleton<SpinningTopController>
         HandleMovement();
     }
 
+    void Update()
+    {
+        Debug.DrawRay(
+            transform.position,
+            _rb.linearVelocity.normalized,
+            Color.red
+        );
+    }
+
     private void HandleMovement()
     {
-        _rb.linearVelocity = _canMove ? _direction * _speed : Vector2.zero;
+        if (!_canMove)
+        {
+            _rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        float speedFactor = _rb.linearVelocity.magnitude / _maxSpeed;
+
+        Vector2 centerDirection = ((Vector2) _arenaCenter.position - _rb.position).normalized;
+        Vector2 tangent = Vector2.Perpendicular(centerDirection).normalized;
+
+        Vector2 cenripetalForce = (tangent + centerDirection * 0.2f).normalized;
+        _rb.AddForce(cenripetalForce * _centripetalPullIntensity * (0.5f + speedFactor));
+        
+        _rb.AddForce(_direction * _speed);
+        
+        CheckSpeed();
+    }
+
+    private void CheckSpeed()
+    {
+        if (_rb.linearVelocity.magnitude > _maxSpeed)
+        {
+            _rb.linearVelocity = _rb.linearVelocity.normalized * _maxSpeed;
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.tag.Equals("Arena"))
+        if(collision.gameObject.CompareTag("Arena"))
         {
+            _isOnWall = true;
             _direction = RandomDirection(false, collision.contacts[0].normal);
+
+            float impactSpeed = _rb.linearVelocity.magnitude;
+            _rb.linearVelocity = _direction * Mathf.Max(impactSpeed, _maxSpeed * 0.5f);
+        }
+    }
+
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Arena"))
+        {
+            _isOnWall = false;
         }
     }
 
     private Vector2 RandomDirection(bool isFirst, Vector2 normal)
     {
-        Vector2 newDirection = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
-
-        if (!isFirst)
+        if (isFirst)
         {
-            newDirection = Vector2.Reflect(_direction, normal) + Random.insideUnitCircle * 0.2f;
-            newDirection.Normalize();
+            return new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
         }
 
-        return newDirection;
+        Vector2 newDirection = Vector2.Reflect(_direction, normal) + Random.insideUnitCircle;
+
+        if (Vector2.Dot(newDirection, normal) <= 0.1f)
+        {
+            newDirection += normal * 0.5f; 
+        }
+
+        return newDirection.normalized;
     }
 }
