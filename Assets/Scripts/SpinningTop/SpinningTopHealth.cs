@@ -1,32 +1,32 @@
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SpinningTopHealth : MonoBehaviour
 {
-    [SerializeField] private int MaxHealth = 100;
+    private int CurrentHealth;
+    private int FullHealth = 10;
 
-    public int CurrentHp {get; private set;}
-    public System.Action<int, int> OnHealthChanged;
+    [SerializeField] private HealthBar HealthBar;
 
     private void Start()
     {
-        CurrentHp = MaxHealth;
-        OnHealthChanged?.Invoke(CurrentHp, MaxHealth);
+        CurrentHealth = FullHealth;
+        HealthBar.ChangeHealthBar(CurrentHealth, FullHealth);
     }
-    public void ReceiveDamage(int damage)
-    {
-        CurrentHp -= damage;
-        OnHealthChanged?.Invoke(CurrentHp, MaxHealth);
 
-        if (CurrentHp <= 0)
+    private void Update()
+    {
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            DestroySpinningTop();
+            ReceiveDamage(2);
         }
     }
 
-    void DestroySpinningTop()
+    private void ReceiveDamage(int damage)
     {
-        Destroy(gameObject);
-    }
+        CurrentHealth -= damage;
+        HealthBar.ChangeHealthBar(CurrentHealth, FullHealth);
+    }    
 }
