@@ -10,32 +10,36 @@ public class SpinningTopController : Singleton<SpinningTopController>
     [Header("Movement")]
     [SerializeField] private Vector2 _direction;
     [SerializeField] private float _maxSpeed;
-    [SerializeField] private float _speed;
     [SerializeField] private bool _canMove;
 
     [Header("Spin")]
-    [SerializeField] private float _spinForce;
+    [SerializeField] private float _maxSpinVelocity;
 
     private Rigidbody2D _rb;
-    [SerializeField] private bool _isOnWall;
+    //[SerializeField] private bool _isOnWall;
 
-    void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         _rb = GetComponent<Rigidbody2D>();
-        _isOnWall = false;
+        //_isOnWall = false;
         _canMove = true;
     }
 
     void Start()
     {
-        Vector2 randomDir = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
-        _rb.linearVelocity = randomDir * (_maxSpeed * 0.5f);
+        _direction = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
+        _rb.linearVelocity = _direction * _maxSpeed;
 
-        _rb.AddTorque(_spinForce, ForceMode2D.Impulse);
+        _rb.angularVelocity = _maxSpinVelocity;
     }
 
     void FixedUpdate()
     {
+        //Debug.Log(_rb.angularVelocity + "Speed: " + _rb.linearVelocity.magnitude);
+
+        HandleRotation();
         HandleMovement();
     }
 
@@ -46,6 +50,20 @@ public class SpinningTopController : Singleton<SpinningTopController>
             _rb.linearVelocity.normalized,
             Color.red
         );
+    }
+
+    private void HandleRotation()
+    {
+        if (_rb.angularVelocity < 150)
+        {
+            _rb.angularVelocity = 0;
+            _canMove = false;
+        } else
+        {
+            float spin = Mathf.Clamp01(Mathf.Abs(_rb.angularVelocity) / _maxSpinVelocity);
+
+            _rb.linearVelocity = _direction * _maxSpeed * spin * 2;
+        }
     }
 
     private void HandleMovement()
@@ -64,8 +82,6 @@ public class SpinningTopController : Singleton<SpinningTopController>
         Vector2 cenripetalForce = (tangent + centerDirection * 0.2f).normalized;
         _rb.AddForce(cenripetalForce * _centripetalPullIntensity * (0.5f + speedFactor));
         
-        _rb.AddForce(_direction * _speed);
-        
         CheckSpeed();
     }
 
@@ -81,11 +97,13 @@ public class SpinningTopController : Singleton<SpinningTopController>
     {
         if(collision.gameObject.CompareTag("Arena"))
         {
-            _isOnWall = true;
+            //_isOnWall = true;
             _direction = RandomDirection(false, collision.contacts[0].normal);
 
             float impactSpeed = _rb.linearVelocity.magnitude;
             _rb.linearVelocity = _direction * Mathf.Max(impactSpeed, _maxSpeed * 0.5f);
+
+            _rb.angularVelocity *= 0.98f;
         }
     }
 
@@ -93,7 +111,7 @@ public class SpinningTopController : Singleton<SpinningTopController>
     {
         if (collision.gameObject.CompareTag("Arena"))
         {
-            _isOnWall = false;
+            //_isOnWall = false;
         }
     }
 
@@ -113,4 +131,23 @@ public class SpinningTopController : Singleton<SpinningTopController>
 
         return newDirection.normalized;
     }
+
+    public void GetImpulse(string impulseColor)
+    {
+        if (impulseColor.Equals("green"))
+        {
+            _rb.angularVelocity = _maxSpinVelocity;
+        } else if (impulseColor.Equals("yellow"))
+        {
+            _rb.angularVelocity = _maxSpinVelocity * 0.75f;
+        } else if (impulseColor.Equals("orange"))
+        {
+            _rb.angularVelocity = _maxSpinVelocity * 0.5f;
+        } else if (impulseColor.Equals("red"))
+        {
+            _rb.angularVelocity *= 0.9f;
+        }
+    }
+
+    public Rigidbody2D GetRigidBody2D() => _rb;
 }
