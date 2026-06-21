@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SpinningTopHealth : MonoBehaviour
 {
-    [SerializeField] private int MaxHealth = 10;
+    [SerializeField] private int MaxHealth = 100;
 
     public int CurrentHp {get; private set;}
     public System.Action<int, int> OnHealthChanged;
