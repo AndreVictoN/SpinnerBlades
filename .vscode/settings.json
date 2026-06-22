@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Beyblade.slnx",
+    "dotnet.defaultSolution": "Serious_JAM.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }
