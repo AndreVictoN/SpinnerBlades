@@ -38,13 +38,13 @@ public class GameManager : Singleton<GameManager>
     {
         if(defeatPanel.activeSelf) return;
         
-        if(SpinningTopController.Instance?.gameObject.GetComponent<SpinningTopHealth>().isDefeated == true)
+        if(PlayerSingleton.Instance?.top.GetComponent<SpinningTopHealth>().isDefeated == true)
             defeatPanel.SetActive(true);
     }
 
     private void ManageMechanics()
     {
-        if (SpinningTopController.Instance?.GetRigidBody2D().angularVelocity <= 1500)
+        if (PlayerSingleton.Instance?.top.GetRigidBody2D().angularVelocity <= 1500)
             _showMinigame = true;
         else
         {
