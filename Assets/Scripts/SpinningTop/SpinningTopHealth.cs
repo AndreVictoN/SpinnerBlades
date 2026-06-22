@@ -18,7 +18,7 @@ public class SpinningTopHealth : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             ReceiveDamage(2);
         }
