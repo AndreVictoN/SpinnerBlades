@@ -5,17 +5,19 @@ using UnityEngine.InputSystem;
 
 public class SpinningTopHealth : MonoBehaviour
 {
-    private int CurrentHealth;
-    private int FullHealth = 10;
+    public bool isDefeated;
 
-    [SerializeField] private HealthBar HealthBar;
-    [SerializeField] private GameObject DefeatPanel;
+    private int _currentHealth;
+    private int _fullHealth = 10;
+
+    [SerializeField] private HealthBar _healthBar;
 
     private void Start()
     {
-        CurrentHealth = FullHealth;
-        HealthBar.ChangeHealthBar(CurrentHealth, FullHealth);
-        DefeatPanel.SetActive(false);
+        isDefeated = false;
+
+        _currentHealth = _fullHealth;
+        _healthBar.ChangeHealthBar(_currentHealth, _fullHealth);
     }
 
     private void Update()
@@ -28,11 +30,11 @@ public class SpinningTopHealth : MonoBehaviour
 
     private void ReceiveDamage(int damage)
     {
-        CurrentHealth -= damage;
-        CurrentHealth = Mathf.Max(CurrentHealth,0);
-        HealthBar.ChangeHealthBar(CurrentHealth, FullHealth);
+        _currentHealth -= damage;
+        _currentHealth = Mathf.Max(_currentHealth,0);
+        _healthBar.ChangeHealthBar(_currentHealth, _fullHealth);
 
-        if (CurrentHealth <= 0)
+        if (_currentHealth <= 0)
         {
             Defeat();
         }
@@ -40,13 +42,15 @@ public class SpinningTopHealth : MonoBehaviour
 
     public void TriggerDefeat()
     {
-        if (DefeatPanel.activeSelf) return;
+        if(isDefeated && enabled)
+            return;
+
         Defeat();
     }
 
     private void Defeat()
     {
-        DefeatPanel.SetActive(true);
+        isDefeated = true;
         enabled = false;
     }  
 }

@@ -3,11 +3,11 @@ using UnityEngine.UI;
 
 public class HealthBar : MonoBehaviour
 {
-    [SerializeField] private Image HealthBarImage;
+    [SerializeField] private Image _healthBarImage;
 
     public void ChangeHealthBar(int CurrentHealth, int FullHealth)
     {
-        HealthBarImage.fillAmount = (float) CurrentHealth / FullHealth;
+        _healthBarImage.fillAmount = (float) CurrentHealth / FullHealth;
     }
 
 }

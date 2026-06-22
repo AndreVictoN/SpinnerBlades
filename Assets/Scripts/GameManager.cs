@@ -1,9 +1,11 @@
+using System.Xml.Serialization;
 using UnityEngine;
 using Utils.Singleton;
 
 public class GameManager : Singleton<GameManager>
 {
     public GameObject precisionBar;
+    public GameObject defeatPanel;
     public GameObject keyMashUI;
 
     private int _barCount;
@@ -21,14 +23,26 @@ public class GameManager : Singleton<GameManager>
         _showMinigame = false;
         _minigameRunning = false;
 
-        if(precisionBar.activeSelf)
-            precisionBar.SetActive(false);
-
-        if(keyMashUI.activeSelf)
-            keyMashUI.SetActive(false);
+        keyMashUI.SetActive(false);
+        defeatPanel.SetActive(false);
+        precisionBar.SetActive(false);
     }
 
     void Update()
+    {
+        ManageMechanics();
+        ManageDefeat();
+    }
+
+    private void ManageDefeat()
+    {
+        if(defeatPanel.activeSelf) return;
+        
+        if(SpinningTopController.Instance?.gameObject.GetComponent<SpinningTopHealth>().isDefeated == true)
+            defeatPanel.SetActive(true);
+    }
+
+    private void ManageMechanics()
     {
         if (SpinningTopController.Instance?.GetRigidBody2D().angularVelocity <= 1500)
             _showMinigame = true;

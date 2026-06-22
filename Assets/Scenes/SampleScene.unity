@@ -1511,6 +1511,7 @@ GameObject:
   - component: {fileID: 1087350941}
   - component: {fileID: 1087350943}
   - component: {fileID: 1087350942}
+  - component: {fileID: 1087350944}
   m_Layer: 5
   m_Name: HealthBar
   m_TagString: Untagged
@@ -1575,6 +1576,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1087350940}
   m_CullTransparentMesh: 1
+--- !u!114 &1087350944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087350940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8340df2b5ff350f44b4e32cfdf230ded, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  HealthBarImage: {fileID: 1087350942}
 --- !u!1 &1104867746
 GameObject:
   m_ObjectHideFlags: 0
@@ -1865,9 +1879,9 @@ GameObject:
   - component: {fileID: 1317441781}
   - component: {fileID: 1317441780}
   - component: {fileID: 1317441784}
+  - component: {fileID: 1317441786}
   - component: {fileID: 1317441783}
   - component: {fileID: 1317441785}
-  - component: {fileID: 1317441786}
   m_Layer: 0
   m_Name: Spinning Top
   m_TagString: Player
@@ -2031,6 +2045,8 @@ MonoBehaviour:
   _maxSpeed: 15
   _canMove: 0
   _maxSpinVelocity: 5000
+  _minSpinSpeed: 150
+  _health: {fileID: 1317441786}
 --- !u!95 &1317441785
 Animator:
   serializedVersion: 7
@@ -2053,6 +2069,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1317441786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317441779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cd0d4d8185ff0046b34803cd03ba692, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpinningTopHealth
+  HealthBar: {fileID: 1087350944}
 --- !u!1 &1441642728
 GameObject:
   m_ObjectHideFlags: 0
