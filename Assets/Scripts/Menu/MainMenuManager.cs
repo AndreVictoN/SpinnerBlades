@@ -8,6 +8,8 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private GameObject panelMainMenu;
     [SerializeField] private GameObject panelOption;
 
+    [SerializeField] private GameObject panelCredits;
+
     public void Play()
     {
         SceneManager.LoadScene(nameLevelGame);
@@ -22,6 +24,18 @@ public class MainMenuManager : MonoBehaviour
     public void CloseOption()
     {
         panelOption.SetActive(false);
+        panelMainMenu.SetActive(true);
+    }
+
+    public void OpenCredits()
+    {
+        panelMainMenu.SetActive(false);
+        panelCredits.SetActive(true);
+    }
+
+    public void CloseCredits()
+    {
+        panelCredits.SetActive(false);
         panelMainMenu.SetActive(true);
     }
 
