@@ -17,6 +17,11 @@ public class SpinningTopController : Singleton<SpinningTopController>
     [Header("Spin")]
     [SerializeField] private float _maxSpinVelocity;
 
+    [Header("Defeat Condition")]
+    [SerializeField] private float _minSpinSpeed = 150f;
+    [SerializeField] private SpinningTopHealth _health;
+    private bool _defeated = false;
+
     private Rigidbody2D _rb;
     private Tween _currentTween;
     private float _currentTimerToStayOnBorder;
@@ -35,6 +40,8 @@ public class SpinningTopController : Singleton<SpinningTopController>
 
     void Start()
     {
+        _health = GetComponent<SpinningTopHealth>();
+        
         _direction = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
         _rb.linearVelocity = _direction * _maxSpeed;
 
@@ -57,6 +64,12 @@ public class SpinningTopController : Singleton<SpinningTopController>
             Color.red
         );
 
+        if (_health != null && !_defeated && Mathf.Abs(_rb.angularVelocity) < _minSpinSpeed)
+        {
+            _defeated = true;
+            _health.TriggerDefeat();
+        }
+        
         if(_currentTimerToStayOnBorder <= 0 && _canMove && _currentTween == null)
         {
             _currentTween = transform.DOMove(_arenaCenter.position, 0.5f).OnComplete(() => {_currentTween = null; _rb.linearVelocity *= -1;});

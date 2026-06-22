@@ -1867,6 +1867,7 @@ GameObject:
   - component: {fileID: 1317441784}
   - component: {fileID: 1317441783}
   - component: {fileID: 1317441785}
+  - component: {fileID: 1317441786}
   m_Layer: 0
   m_Name: Spinning Top
   m_TagString: Player
