@@ -1,22 +1,47 @@
 using UnityEngine;
 using DG.Tweening;
-using System.Collections;
 using UnityEngine.InputSystem;
 
 public class Bar : MonoBehaviour
 {
     public Transform[] points;
+    public float timerInSeconds;
     public bool hasToActivate = true;
 
     private Tween _currentTween = null;
+    private float _currentTimerSeconds;
     private Transform _currentTarget;
     private string _impulseColor;
     private int _currentIndex;
 
     void Start()
     {
-        hasToActivate = true;
+        ResetBarState();
+    }
 
+    void OnEnable()
+    {
+        ResetBarState();
+    }
+
+    void Update()
+    {
+        if (!gameObject.activeInHierarchy)
+            return;
+
+        Move();
+
+        _currentTimerSeconds -= Time.deltaTime;
+        if(InputSystem.actions.FindAction("Act").WasPressedThisFrame() || _currentTimerSeconds <= 0)
+            CloseBar();
+    }
+
+    private void ResetBarState()
+    {
+        _impulseColor = "red";
+        _currentTween = null;
+        _currentTimerSeconds = timerInSeconds;
+        
         if (points.Length > 0)
         {
             _currentIndex = 0;
@@ -24,16 +49,11 @@ public class Bar : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        Move();
-
-        if(InputSystem.actions.FindAction("Act").WasPressedThisFrame())
-            CloseBar();
-    }
-
     private void CloseBar()
     {
+        if (!hasToActivate)
+            return;
+
         if(_currentTween != null)
             _currentTween.Kill();
 
@@ -64,5 +84,11 @@ public class Bar : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
         _impulseColor = collision.gameObject.name.Replace("Area", "");
+    }
+
+    void OnDisable()
+    {
+        _currentTween?.Kill();
+        _currentTween = null;
     }
 }

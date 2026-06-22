@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using Utils.Singleton;
 
@@ -6,6 +7,7 @@ public class SpinningTopController : Singleton<SpinningTopController>
     [Header("Centripetal Force")]
     [SerializeField] private float _centripetalPullIntensity;
     [SerializeField] private Transform _arenaCenter;
+    public float timerToStayOnBorder;
 
     [Header("Movement")]
     [SerializeField] private Vector2 _direction;
@@ -16,14 +18,18 @@ public class SpinningTopController : Singleton<SpinningTopController>
     [SerializeField] private float _maxSpinVelocity;
 
     private Rigidbody2D _rb;
+    private Tween _currentTween;
+    private float _currentTimerToStayOnBorder;
     //[SerializeField] private bool _isOnWall;
 
     protected override void Awake()
     {
         base.Awake();
 
+        _currentTimerToStayOnBorder = timerToStayOnBorder;
         _rb = GetComponent<Rigidbody2D>();
         //_isOnWall = false;
+        _currentTween = null;
         _canMove = true;
     }
 
@@ -50,6 +56,11 @@ public class SpinningTopController : Singleton<SpinningTopController>
             _rb.linearVelocity.normalized,
             Color.red
         );
+
+        if(_currentTimerToStayOnBorder <= 0 && _canMove && _currentTween == null)
+        {
+            _currentTween = transform.DOMove(_arenaCenter.position, 0.5f).OnComplete(() => {_currentTween = null; _rb.linearVelocity *= -1;});
+        }
     }
 
     private void HandleRotation()
@@ -74,15 +85,19 @@ public class SpinningTopController : Singleton<SpinningTopController>
             return;
         }
 
+        AddCentripetalForce();
+        CheckSpeed();
+    }
+
+    private void AddCentripetalForce()
+    {
         float speedFactor = _rb.linearVelocity.magnitude / _maxSpeed;
 
         Vector2 centerDirection = ((Vector2) _arenaCenter.position - _rb.position).normalized;
         Vector2 tangent = Vector2.Perpendicular(centerDirection).normalized;
 
-        Vector2 cenripetalForce = (tangent + centerDirection * 0.2f).normalized;
-        _rb.AddForce(cenripetalForce * _centripetalPullIntensity * (0.5f + speedFactor));
-        
-        CheckSpeed();
+        Vector2 centripetalForce = (tangent + centerDirection * 0.2f).normalized;
+        _rb.AddForce(centripetalForce * _centripetalPullIntensity * (0.5f + speedFactor));
     }
 
     private void CheckSpeed()
@@ -107,10 +122,20 @@ public class SpinningTopController : Singleton<SpinningTopController>
         }
     }
 
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("Arena"))
+        {
+            _currentTimerToStayOnBorder -= Time.deltaTime;
+            Debug.Log(_currentTimerToStayOnBorder);
+        }
+    }
+
     void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Arena"))
         {
+            _currentTimerToStayOnBorder = timerToStayOnBorder;
             //_isOnWall = false;
         }
     }
