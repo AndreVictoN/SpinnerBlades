@@ -1,9 +1,13 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Xml.Serialization;
+using TMPro;
 using UnityEngine;
 using Utils.Singleton;
 
 public class GameManager : Singleton<GameManager>
 {
+    public TextMeshProUGUI velocityMeter;
     public GameObject precisionBar;
     public GameObject defeatPanel;
     public GameObject keyMashUI;
@@ -12,6 +16,8 @@ public class GameManager : Singleton<GameManager>
     private int _mashCount;
     private bool _showMinigame;
     private bool _minigameRunning;
+    private float _velocityToMinigame = 1500;
+    private float _initialVelocityToMinigame;
 
     protected override void Awake()
     {
@@ -22,16 +28,20 @@ public class GameManager : Singleton<GameManager>
 
         _showMinigame = false;
         _minigameRunning = false;
+        _velocityToMinigame = _initialVelocityToMinigame = 1500;
 
         keyMashUI.SetActive(false);
         defeatPanel.SetActive(false);
         precisionBar.SetActive(false);
+
+        velocityMeter.text = "Speed: 100%";
     }
 
     void Update()
     {
         ManageMechanics();
         ManageDefeat();
+        UpdateVelocityMeter();
     }
 
     private void ManageDefeat()
@@ -44,7 +54,7 @@ public class GameManager : Singleton<GameManager>
 
     private void ManageMechanics()
     {
-        if (PlayerSingleton.Instance?.top.GetRigidBody2D().angularVelocity <= 1500)
+        if (PlayerSingleton.Instance?.top.GetRigidBody2D().angularVelocity < _velocityToMinigame)
             _showMinigame = true;
         else
         {
@@ -97,6 +107,45 @@ public class GameManager : Singleton<GameManager>
         if (precisionBar.GetComponentInChildren<Bar>().hasToActivate)
         {
             precisionBar.SetActive(true);
+        }
+    }
+
+    private void UpdateVelocityMeter()
+    {
+        float currentVelocity = Mathf.Abs(PlayerSingleton.Instance.top.GetRigidBody2D().angularVelocity);
+        float maxVelocity = PlayerSingleton.Instance.top.GetInitialMaxSpinVelocity();
+
+        float percentage = Mathf.Clamp01(currentVelocity / maxVelocity);
+
+        if(percentage > 0)
+            velocityMeter.text = $"Speed: {percentage * 100f:F0}%";
+        else
+            velocityMeter.text = $"Speed: 0%";
+
+        if(percentage > 0.75f && percentage <= 1f)
+        {
+            velocityMeter.color = Color.green;
+        }
+        else if(percentage > 0.5f && percentage <= 0.75f)
+        {
+            velocityMeter.color = Color.yellow;
+        } else if (percentage > 0.2f && percentage <= 0.5f)
+        {
+            velocityMeter.color = Color.orange;
+        } else
+        {
+            velocityMeter.color = Color.red;
+        }
+    }
+    
+    public void UpdateVelocityToMinigame(float percentage)
+    {
+        if (percentage >= 0.3f && percentage <= 0.4f)
+        {
+            _velocityToMinigame = _initialVelocityToMinigame * 0.4f;
+        } else if (percentage < 0.3f)
+        {
+            _velocityToMinigame = _initialVelocityToMinigame * 0.33f;
         }
     }
 }

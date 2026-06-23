@@ -14,6 +14,7 @@ public abstract class SpinningTopBase : MonoBehaviour
     [SerializeField] protected float maxSpeed;
 
     [Header("Spin")]
+    [SerializeField] protected float minSpinSpeed = 150f;
     [SerializeField] protected float maxSpinVelocity;
 
     protected Rigidbody2D rb;
@@ -24,6 +25,7 @@ public abstract class SpinningTopBase : MonoBehaviour
     {
         currentTimerToStayOnBorder = timerToStayOnBorder;
         rb = GetComponent<Rigidbody2D>();
+        minSpinSpeed = 150f;
         currentTween = null;
         canMove = true;
     }
@@ -58,7 +60,7 @@ public abstract class SpinningTopBase : MonoBehaviour
 
     protected virtual void HandleRotation()
     {
-        if (rb.angularVelocity < 150)
+        if (rb.angularVelocity < minSpinSpeed)
         {
             rb.angularVelocity = 0;
             canMove = false;
@@ -146,6 +148,7 @@ public abstract class SpinningTopBase : MonoBehaviour
     }
 
     public Rigidbody2D GetRigidBody2D() => rb;
+    public float GetMaxSpinVelocity() => maxSpinVelocity;
 
     public abstract void GetImpulse(string impulseType);
 }

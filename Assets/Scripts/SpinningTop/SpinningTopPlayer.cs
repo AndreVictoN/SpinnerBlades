@@ -4,12 +4,16 @@ using UnityEngine;
 public class SpinningTopPlayer : SpinningTopBase
 {
     [Header("Defeat Condition")]
-    [SerializeField] private float _minSpinSpeed = 150f;
     [SerializeField] private SpinningTopHealth _health;
+    private float _initialMaxSpinVelocity;
     private bool _defeated = false;
 
-    protected override void Awake() =>
+    protected override void Awake()
+    {
         base.Awake();
+
+        _initialMaxSpinVelocity = maxSpinVelocity;
+    }
 
     protected override void Start()
     {
@@ -25,8 +29,9 @@ public class SpinningTopPlayer : SpinningTopBase
     {
         base.Update();
 
-        if (_health != null && !_defeated && Mathf.Abs(rb.angularVelocity) < _minSpinSpeed)
+        if (_health && !_defeated && Mathf.Abs(rb.angularVelocity) < minSpinSpeed)
         {
+            canMove = false;
             _defeated = true;
             _health.TriggerDefeat();
         }
@@ -49,6 +54,15 @@ public class SpinningTopPlayer : SpinningTopBase
         }
     }
 
+    public void ChangeMaxSpinVelocity()
+    {
+        if(_health && !_defeated)
+        {
+            maxSpinVelocity = _initialMaxSpinVelocity * _health.GetHealthPercentage();
+            rb.angularVelocity = maxSpinVelocity;
+        }
+    }
+
     protected override void OnCollisionEnter2D(Collision2D collision)
     {
         base.OnCollisionEnter2D(collision);
@@ -62,4 +76,6 @@ public class SpinningTopPlayer : SpinningTopBase
 
     protected override void OnCollisionExit2D(Collision2D collision) =>
         base.OnCollisionExit2D(collision);
+
+    public float GetInitialMaxSpinVelocity() => _initialMaxSpinVelocity;
 }

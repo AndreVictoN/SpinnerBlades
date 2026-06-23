@@ -34,6 +34,9 @@ public class SpinningTopHealth : MonoBehaviour
         _currentHealth = Mathf.Max(_currentHealth,0);
         _healthBar.ChangeHealthBar(_currentHealth, _fullHealth);
 
+        PlayerSingleton.Instance.top.ChangeMaxSpinVelocity();
+        GameManager.Instance?.UpdateVelocityToMinigame(GetHealthPercentage());
+
         if (_currentHealth <= 0)
         {
             Defeat();
@@ -50,7 +53,15 @@ public class SpinningTopHealth : MonoBehaviour
 
     private void Defeat()
     {
+        if(_currentHealth != 0)
+        {
+            _currentHealth = 0;
+            _healthBar.ChangeHealthBar(_currentHealth, _fullHealth);
+        }
+
         isDefeated = true;
         enabled = false;
-    }  
+    }
+
+    public float GetHealthPercentage() => (float) _currentHealth / _fullHealth;
 }
