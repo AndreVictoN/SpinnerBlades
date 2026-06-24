@@ -1184,7 +1184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00dec45d9b449b048a393da7352b948e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
-  nameLevelGame: SampleScene
+  nameLevelGame: ChooseLevelScene
   panelMainMenu: {fileID: 1868864079}
   panelOption: {fileID: 420680810}
   panelCredits: {fileID: 1085737542}
