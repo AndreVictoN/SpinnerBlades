@@ -59,7 +59,8 @@ public class Bar : MonoBehaviour
 
         _currentTween = null;
 
-        SpinningTopController.Instance?.GetImpulse(_impulseColor);
+        PlayerSingleton.Instance?.top.GetImpulse(_impulseColor);
+        PlayerSingleton.Instance?.top.GetHealthPlayer().SetCanBeDamaged(true);
 
         hasToActivate = false;
         gameObject.transform.parent.gameObject.SetActive(false);

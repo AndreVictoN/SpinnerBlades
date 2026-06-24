@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Arena
   - PrecisionBar
+  - Enemy
   layers:
   - Default
   - TransparentFX
