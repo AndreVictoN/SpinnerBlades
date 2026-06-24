@@ -9,5 +9,4 @@ public class HealthBar : MonoBehaviour
     {
         _healthBarImage.fillAmount = (float) CurrentHealth / FullHealth;
     }
-
 }

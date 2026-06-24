@@ -17,6 +17,10 @@ public abstract class SpinningTopBase : MonoBehaviour
     [SerializeField] protected float minSpinSpeed = 150f;
     [SerializeField] protected float maxSpinVelocity;
 
+    [Header("Defeat Condition")]
+    protected float initialMaxSpinVelocity;
+    public bool defeated = false;
+
     protected Rigidbody2D rb;
     protected Tween currentTween;
     protected float currentTimerToStayOnBorder;
@@ -24,6 +28,7 @@ public abstract class SpinningTopBase : MonoBehaviour
     protected virtual void Awake()
     {
         currentTimerToStayOnBorder = timerToStayOnBorder;
+        initialMaxSpinVelocity = maxSpinVelocity;
         rb = GetComponent<Rigidbody2D>();
         minSpinSpeed = 150f;
         currentTween = null;
@@ -53,10 +58,13 @@ public abstract class SpinningTopBase : MonoBehaviour
         );
 
         if(currentTimerToStayOnBorder <= 0 && canMove && currentTween == null)
-        {
             currentTween = transform.DOMove(arenaCenter.position, 0.5f).OnComplete(() => {currentTween = null; rb.linearVelocity *= -1;});
-        }
+
+        if(defeated && canMove)
+            canMove = false;
     }
+
+    public abstract void ChangeMaxSpinVelocity();
 
     protected virtual void HandleRotation()
     {
@@ -148,7 +156,7 @@ public abstract class SpinningTopBase : MonoBehaviour
     }
 
     public Rigidbody2D GetRigidBody2D() => rb;
-    public float GetMaxSpinVelocity() => maxSpinVelocity;
-
     public abstract void GetImpulse(string impulseType);
+    public float GetMaxSpinVelocity() => maxSpinVelocity;
+    public float GetInitialMaxSpinVelocity() => initialMaxSpinVelocity;
 }

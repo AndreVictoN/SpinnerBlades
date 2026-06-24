@@ -1,4 +1,3 @@
-using UnityEngine;
 using Utils.Singleton;
 
 public class PlayerSingleton : Singleton<PlayerSingleton>

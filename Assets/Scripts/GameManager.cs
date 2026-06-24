@@ -7,16 +7,18 @@ using Utils.Singleton;
 
 public class GameManager : Singleton<GameManager>
 {
-    public TextMeshProUGUI velocityMeter;
+    public TextMeshProUGUI playerVelocityMeter;
+    public TextMeshProUGUI enemyVelocityMeter;
     public GameObject precisionBar;
     public GameObject defeatPanel;
     public GameObject keyMashUI;
+    public GameObject winPanel;
 
     private int _barCount;
     private int _mashCount;
     private bool _showMinigame;
     private bool _minigameRunning;
-    private float _velocityToMinigame = 1500;
+    private float _velocityToMinigame = 3000;
     private float _initialVelocityToMinigame;
 
     protected override void Awake()
@@ -28,32 +30,39 @@ public class GameManager : Singleton<GameManager>
 
         _showMinigame = false;
         _minigameRunning = false;
-        _velocityToMinigame = _initialVelocityToMinigame = 1500;
+        _velocityToMinigame = _initialVelocityToMinigame = 3000;
 
         keyMashUI.SetActive(false);
         defeatPanel.SetActive(false);
         precisionBar.SetActive(false);
 
-        velocityMeter.text = "Speed: 100%";
+        playerVelocityMeter.text = "Speed: 100%";
+        enemyVelocityMeter.text = "Speed: 100%";
     }
 
     void Update()
     {
         ManageMechanics();
         ManageDefeat();
-        UpdateVelocityMeter();
+        UpdateEnemyVelocityMeter();
+        UpdatePlayerVelocityMeter();
     }
 
     private void ManageDefeat()
     {
         if(defeatPanel.activeSelf) return;
         
-        if(PlayerSingleton.Instance?.top.GetComponent<SpinningTopHealth>().isDefeated == true)
+        if(PlayerSingleton.Instance?.top.GetComponent<SpinningTopHealthPlayer>().isDefeated == true)
             defeatPanel.SetActive(true);
+        
+        if(EnemySingleton.Instance?.top.GetComponent<SpinningTopHealthEnemy>().isDefeated == true)
+            winPanel.SetActive(true);
     }
 
     private void ManageMechanics()
     {
+        if(PlayerSingleton.Instance?.top.GetComponent<SpinningTopHealthPlayer>().isDefeated == true) return;
+
         if (PlayerSingleton.Instance?.top.GetRigidBody2D().angularVelocity < _velocityToMinigame)
             _showMinigame = true;
         else
@@ -98,6 +107,7 @@ public class GameManager : Singleton<GameManager>
     {
         if (keyMashUI.GetComponentInChildren<KeyMash>().hasToActivate)
         {
+            PlayerSingleton.Instance?.top.GetHealthPlayer().SetCanBeDamaged(false);
             keyMashUI.SetActive(true);
         }
     }
@@ -106,11 +116,12 @@ public class GameManager : Singleton<GameManager>
     {
         if (precisionBar.GetComponentInChildren<Bar>().hasToActivate)
         {
+            PlayerSingleton.Instance?.top.GetHealthPlayer().SetCanBeDamaged(false);
             precisionBar.SetActive(true);
         }
     }
 
-    private void UpdateVelocityMeter()
+    private void UpdatePlayerVelocityMeter()
     {
         float currentVelocity = Mathf.Abs(PlayerSingleton.Instance.top.GetRigidBody2D().angularVelocity);
         float maxVelocity = PlayerSingleton.Instance.top.GetInitialMaxSpinVelocity();
@@ -118,23 +129,51 @@ public class GameManager : Singleton<GameManager>
         float percentage = Mathf.Clamp01(currentVelocity / maxVelocity);
 
         if(percentage > 0)
-            velocityMeter.text = $"Speed: {percentage * 100f:F0}%";
+            playerVelocityMeter.text = $"Speed: {percentage * 100f:F0}%";
         else
-            velocityMeter.text = $"Speed: 0%";
+            playerVelocityMeter.text = $"Speed: 0%";
 
         if(percentage > 0.75f && percentage <= 1f)
         {
-            velocityMeter.color = Color.green;
+            playerVelocityMeter.color = Color.green;
         }
         else if(percentage > 0.5f && percentage <= 0.75f)
         {
-            velocityMeter.color = Color.yellow;
+            playerVelocityMeter.color = Color.yellow;
         } else if (percentage > 0.2f && percentage <= 0.5f)
         {
-            velocityMeter.color = Color.orange;
+            playerVelocityMeter.color = Color.orange;
         } else
         {
-            velocityMeter.color = Color.red;
+            playerVelocityMeter.color = Color.red;
+        }
+    }
+
+    private void UpdateEnemyVelocityMeter()
+    {
+        float currentVelocity = Mathf.Abs(EnemySingleton.Instance.top.GetRigidBody2D().angularVelocity);
+        float maxVelocity = EnemySingleton.Instance.top.GetInitialMaxSpinVelocity();
+
+        float percentage = Mathf.Clamp01(currentVelocity / maxVelocity);
+
+        if(percentage > 0)
+            enemyVelocityMeter.text = $"Speed: {percentage * 100f:F0}%";
+        else
+            enemyVelocityMeter.text = $"Speed: 0%";
+
+        if(percentage > 0.7f && percentage <= 1f)
+        {
+            enemyVelocityMeter.color = Color.green;
+        }
+        else if(percentage > 0.5f && percentage <= 0.7f)
+        {
+            enemyVelocityMeter.color = Color.yellow;
+        } else if (percentage > 0.2f && percentage <= 0.5f)
+        {
+            enemyVelocityMeter.color = Color.orange;
+        } else
+        {
+            enemyVelocityMeter.color = Color.red;
         }
     }
     
@@ -142,10 +181,10 @@ public class GameManager : Singleton<GameManager>
     {
         if (percentage >= 0.3f && percentage <= 0.4f)
         {
-            _velocityToMinigame = _initialVelocityToMinigame * 0.4f;
+            _velocityToMinigame = _initialVelocityToMinigame * 0.54f;
         } else if (percentage < 0.3f)
         {
-            _velocityToMinigame = _initialVelocityToMinigame * 0.33f;
+            _velocityToMinigame = _initialVelocityToMinigame * 0.2f;
         }
     }
 }

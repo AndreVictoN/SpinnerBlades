@@ -59,6 +59,7 @@ public class KeyMash : MonoBehaviour
     private void CloseMashUI(string impulseColor)
     {
         PlayerSingleton.Instance?.top.GetImpulse(impulseColor);
+        PlayerSingleton.Instance?.top.GetHealthPlayer().SetCanBeDamaged(true);
 
         hasToActivate = false;
         gameObject.SetActive(false);
