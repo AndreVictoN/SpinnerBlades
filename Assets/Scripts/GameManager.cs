@@ -38,6 +38,8 @@ public class GameManager : Singleton<GameManager>
 
         playerVelocityMeter.text = "Speed: 100%";
         enemyVelocityMeter.text = "Speed: 100%";
+
+        Debug.Log(PlayerPrefs.GetInt("SpinningTop"));
     }
 
     void Update()

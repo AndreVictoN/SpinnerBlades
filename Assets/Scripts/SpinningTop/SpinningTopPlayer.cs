@@ -1,9 +1,10 @@
-using DG.Tweening;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class SpinningTopPlayer : SpinningTopBase
 {
+    public RuntimeAnimatorController controllerTop1;
+    public RuntimeAnimatorController controllerTop2;
+
     [SerializeField] private SpinningTopHealthPlayer _health;
 
     private float pastVelocity;
@@ -11,6 +12,18 @@ public class SpinningTopPlayer : SpinningTopBase
     protected override void Awake()
     {
         base.Awake();
+
+        SetAnimatorController();
+    }
+
+    private void SetAnimatorController()
+    {
+        Animator animator = gameObject.GetComponent<Animator>();
+
+        if (PlayerPrefs.GetInt("SpinningTop") == 1)
+            animator.runtimeAnimatorController = controllerTop2;
+        else
+            animator.runtimeAnimatorController = controllerTop1;
     }
 
     protected override void Start()

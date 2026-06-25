@@ -408,7 +408,6 @@ MonoBehaviour:
   defeatPanel: {fileID: 796259828}
   keyMashUI: {fileID: 803473020}
   winPanel: {fileID: 1474735637}
-  _velocityToMinigame: 2000
 --- !u!1 &361197307
 GameObject:
   m_ObjectHideFlags: 0
@@ -2454,6 +2453,8 @@ MonoBehaviour:
   minSpinSpeed: 150
   maxSpinVelocity: 5000
   defeated: 0
+  controllerTop1: {fileID: 9100000, guid: 5c9c8fd90d7103346a31ba7e9f79aa98, type: 2}
+  controllerTop2: {fileID: 9100000, guid: 18a2036c4e95bf4408f501077532febf, type: 2}
   _health: {fileID: 1317441788}
 --- !u!95 &1317441785
 Animator:
