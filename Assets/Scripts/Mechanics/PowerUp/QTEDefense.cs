@@ -25,7 +25,7 @@ public class QTEDefense : QTETimingBase
         if (health != null)
             health.StartCoroutine(InvulnerabilityRoutine(health));
 
-        Debug.Log("QTE Defense: SUCCESS - invulnerable for 4s!");
+        Debug.Log("QTE Defense: SUCCESS - invulnerable for 4s");
     }
 
     protected override void OnFail()

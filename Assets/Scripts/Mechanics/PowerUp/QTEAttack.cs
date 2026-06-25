@@ -25,7 +25,7 @@ public class QTEAttack : QTETimingBase
         if (health != null)
             health.StartCoroutine(DoubleDamageRoutine(health));
 
-        Debug.Log("QTE Attack: SUCCESS - double damage for 6s!");
+        Debug.Log("QTE Attack: SUCCESS - double damage for 6s");
     }
 
     protected override void OnFail()
