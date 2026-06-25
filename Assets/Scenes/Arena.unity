@@ -4283,7 +4283,7 @@ MonoBehaviour:
   minInterval: 3
   maxInterval: 7
   triggerKey: 32
-  doubleDamageDuration: 6
+  doubleDamageDuration: 5
   keyPrompt: {fileID: 466801186}
 --- !u!4 &1929733190
 Transform:
