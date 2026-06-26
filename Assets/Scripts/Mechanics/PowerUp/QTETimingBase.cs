@@ -49,6 +49,12 @@ public abstract class QTETimingBase : MonoBehaviour
 
     protected virtual void Update()
     {
+        if(PlayerSingleton.Instance.top.GetComponent<SpinningTopHealthPlayer>().isDefeated || EnemySingleton.Instance.top.GetComponent<SpinningTopHealthEnemy>().isDefeated)
+            return;
+        
+        if((triggerKey == Key.R && PlayerPrefs.GetInt("SpinningTop") == 1)
+            || (triggerKey == Key.Q && PlayerPrefs.GetInt("SpinningTop") == 2)) return;
+
         if (_waiting)
         {
             _intervalTimer -= Time.deltaTime;

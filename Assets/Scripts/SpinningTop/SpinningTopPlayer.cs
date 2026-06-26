@@ -1,26 +1,54 @@
+using TMPro;
 using UnityEngine;
 
 public class SpinningTopPlayer : SpinningTopBase
 {
     public RuntimeAnimatorController controllerTop1;
     public RuntimeAnimatorController controllerTop2;
+    public RuntimeAnimatorController controllerTop3;
 
     [SerializeField] private SpinningTopHealthPlayer _health;
+    [SerializeField] private TextMeshProUGUI _hitsToDamageText;
 
-    private float pastVelocity;
+    private int _currentTop;
+    private float _pastVelocity;
+    private int _counterToDamage;
+    private float _timerToCountHit;
+    private float _baseDamage = 1f ;
 
     protected override void Awake()
     {
         base.Awake();
-        SetAnimatorController();
+
+        _counterToDamage = 0;
+        _baseDamage = 1f;
+        SetTopSetup();
     }
 
-    private void SetAnimatorController()
+    private void SetTopSetup()
     {
         Animator animator = gameObject.GetComponent<Animator>();
 
-        if (PlayerPrefs.GetInt("SpinningTop") == 1)
+        _currentTop = PlayerPrefs.GetInt("SpinningTop");
+
+        if (_currentTop == 1)
+        {
             animator.runtimeAnimatorController = controllerTop2;
+            
+            _hitsToDamageText.gameObject.SetActive(true);
+            _timerToCountHit = 0;
+            UpdateHitsText();
+
+            maxSpinVelocity *= 0.85f;
+            rb.angularDamping *= 0.7f;
+        }
+        else if (_currentTop == 2)
+        {
+            animator.runtimeAnimatorController = controllerTop3;
+
+            maxSpinVelocity *= 1.15f;
+            rb.angularDamping *= 1.6f;
+        }
         else
             animator.runtimeAnimatorController = controllerTop1;
     }
@@ -31,9 +59,6 @@ public class SpinningTopPlayer : SpinningTopBase
         _health = GetComponent<SpinningTopHealthPlayer>();
     }
 
-    protected override void FixedUpdate() =>
-        base.FixedUpdate();
-
     protected override void Update()
     {
         base.Update();
@@ -43,6 +68,11 @@ public class SpinningTopPlayer : SpinningTopBase
             canMove = false;
             defeated = true;
             _health.TriggerDefeat();
+        }
+
+        if (_timerToCountHit > 0)
+        {
+            _timerToCountHit -= Time.deltaTime;
         }
     }
 
@@ -56,7 +86,15 @@ public class SpinningTopPlayer : SpinningTopBase
         else
         {
             float spin = Mathf.Clamp01(Mathf.Abs(rb.angularVelocity) / maxSpinVelocity);
-            rb.linearVelocity = direction * maxSpeed * spin * 2;
+
+            float spinPower = _currentTop switch
+            {
+                1 => 1.5f,
+                2 => 2.5f,
+                _ => 2f
+            };
+
+            rb.linearVelocity = direction * maxSpeed * spin * spinPower;
         }
     }
 
@@ -86,10 +124,16 @@ public class SpinningTopPlayer : SpinningTopBase
         base.OnCollisionEnter2D(collision);
 
         if (collision.gameObject.CompareTag("Arena"))
-            rb.angularVelocity *= 0.98f;
+        {
+            if(_currentTop != 1)
+            {
+                if(_currentTop != 2) rb.angularVelocity *= 0.98f;
+                else rb.angularVelocity *= 0.90f;
+            }
+        }
         else if (collision.gameObject.CompareTag("Enemy"))
         {
-            pastVelocity = rb.angularVelocity;
+            _pastVelocity = rb.angularVelocity;
             CheckDamage(collision);
         }
     }
@@ -105,30 +149,81 @@ public class SpinningTopPlayer : SpinningTopBase
 
         int damageToDeal = _health.IsDoubleDamage() ? 2 : 1;
 
+        float damageMultiplier = _currentTop switch
+        {
+            1 => 0.85f,
+            2 => 2f,
+            _ => 1f
+        };
+
+        float damageToTakeMultiplier = _currentTop switch
+        {
+            1 => 0.6f,
+            2 => 1.7f,
+            _ => 1f
+        };
+        
         if (ratio < 0.75f)
         {
-            _health.ReceiveDamage(1);
+            _health.ReceiveDamage(_baseDamage * damageToTakeMultiplier);
+
+            if(_currentTop == 2) enemyHealth.ReceiveDamage(damageToDeal * 0.4f);
         }
         else if (ratio <= 1.25f)
         {
-            _health.ReceiveDamage(1);
-            enemyHealth.ReceiveDamage(damageToDeal);
+            if(_currentTop != 1)
+                _health.ReceiveDamage(_baseDamage * damageToTakeMultiplier);
+            else
+                _health.ReceiveDamage(_baseDamage * 0.5f);
+            
+            DealDamageToEnemy(enemyHealth, damageToDeal, damageMultiplier);
         }
         else
         {
-            enemyHealth.ReceiveDamage(damageToDeal);
+            DealDamageToEnemy(enemyHealth, damageToDeal, damageMultiplier);
         }
     }
 
-    protected override void OnCollisionStay2D(Collision2D collision) =>
-        base.OnCollisionStay2D(collision);
+    private void DealDamageToEnemy(SpinningTopHealthEnemy enemyHealth, float damageToDeal, float damageMultiplier)
+    {
+        if(_counterToDamage == 0)
+        {
+            enemyHealth.ReceiveDamage(damageToDeal * damageMultiplier);
+            
+            if(_currentTop == 1) 
+            {
+                if(_timerToCountHit <= 0)
+                {
+                    _counterToDamage = 2;
+                    UpdateHitsText();
+
+                    _timerToCountHit = 1;
+                }
+            }
+        }
+        else
+        {
+            if(_timerToCountHit <= 0)
+            {
+                _counterToDamage--;
+                UpdateHitsText();
+
+                _timerToCountHit = 1;
+            }
+        }
+    }
 
     protected override void OnCollisionExit2D(Collision2D collision)
     {
         base.OnCollisionExit2D(collision);
 
         if (collision.gameObject.CompareTag("Enemy"))
-            rb.angularVelocity = pastVelocity;
+            rb.angularVelocity = _pastVelocity;
+    }
+
+    private void UpdateHitsText()
+    {
+        _hitsToDamageText.text = $"Hits To Deal Damage: {_counterToDamage}/2";
     }
 
     public SpinningTopHealthPlayer GetHealthPlayer() => _health;

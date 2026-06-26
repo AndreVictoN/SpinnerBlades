@@ -2,20 +2,15 @@ using UnityEngine;
 
 public class SpinningTopHealthEnemy : SpinningTopHealthBase
 {
-    protected override void Start()
-    {
-        base.Start();
-    }
-
     protected override void Update()
     {
         base.Update();
 
-        if(GameManager.Instance.defeatPanel.activeSelf)
+        if(GameManager.Instance.winPanel.activeSelf)
             canBeDamaged = false;
     }
 
-    public override void ReceiveDamage(int damage)
+    public override void ReceiveDamage(float damage)
     {
         base.ReceiveDamage(damage);
 
@@ -28,11 +23,6 @@ public class SpinningTopHealthEnemy : SpinningTopHealthBase
         {
             damageTimer = 1f;
         }
-    }  
-
-    public override void TriggerDefeat()
-    {
-        base.TriggerDefeat();
     }
 
     protected override void Defeat()

@@ -24,14 +24,11 @@ public class QTEDefense : QTETimingBase
         var health = PlayerSingleton.Instance?.top.GetHealthPlayer();
         if (health != null)
             health.StartCoroutine(InvulnerabilityRoutine(health));
-
-        Debug.Log("QTE Defense: SUCCESS - invulnerable for 4s");
     }
 
     protected override void OnFail()
     {
         keyPrompt.SetActive(false);
-        Debug.Log("QTE Defense: FAILED.");
     }
 
     private IEnumerator InvulnerabilityRoutine(SpinningTopHealthBase health)
