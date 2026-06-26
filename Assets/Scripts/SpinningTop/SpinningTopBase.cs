@@ -156,7 +156,7 @@ public abstract class SpinningTopBase : MonoBehaviour
     }
 
     public Rigidbody2D GetRigidBody2D() => rb;
-    public abstract void GetImpulse(string impulseType);
+    public virtual void GetImpulse(string impulseType){}
     public float GetMaxSpinVelocity() => maxSpinVelocity;
     public float GetInitialMaxSpinVelocity() => initialMaxSpinVelocity;
 }

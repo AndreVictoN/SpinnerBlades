@@ -24,14 +24,11 @@ public class QTEAttack : QTETimingBase
         var health = PlayerSingleton.Instance?.top.GetHealthPlayer();
         if (health != null)
             health.StartCoroutine(DoubleDamageRoutine(health));
-
-        Debug.Log("QTE Attack: SUCCESS - double damage for 6s");
     }
 
     protected override void OnFail()
     {
         keyPrompt.SetActive(false);
-        Debug.Log("QTE Attack: FAILED.");
     }
 
     private IEnumerator DoubleDamageRoutine(SpinningTopHealthBase health)

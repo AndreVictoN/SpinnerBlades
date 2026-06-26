@@ -4,8 +4,8 @@ public abstract class SpinningTopHealthBase : MonoBehaviour
 {
     public bool isDefeated;
     protected float damageTimer;
-    protected int currentHealth;
     protected int fullHealth = 10;
+    protected float currentHealth;
     protected bool canBeDamaged = true;
     [SerializeField] protected HealthBar healthBar;
 
@@ -34,7 +34,7 @@ public abstract class SpinningTopHealthBase : MonoBehaviour
         damageTimer -= Time.deltaTime;
     }
 
-    public virtual void ReceiveDamage(int damage)
+    public virtual void ReceiveDamage(float damage)
     {
         if (!canBeDamaged || damageTimer > 0) return;
         currentHealth -= damage;

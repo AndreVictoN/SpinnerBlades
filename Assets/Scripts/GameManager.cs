@@ -38,8 +38,6 @@ public class GameManager : Singleton<GameManager>
 
         playerVelocityMeter.text = "Speed: 100%";
         enemyVelocityMeter.text = "Speed: 100%";
-
-        Debug.Log(PlayerPrefs.GetInt("SpinningTop"));
     }
 
     void Update()
@@ -52,18 +50,29 @@ public class GameManager : Singleton<GameManager>
 
     private void ManageDefeat()
     {
-        if(defeatPanel.activeSelf) return;
+        if(defeatPanel.activeSelf || winPanel.activeSelf) return;
         
         if(PlayerSingleton.Instance?.top.GetComponent<SpinningTopHealthPlayer>().isDefeated == true)
+        {
+            precisionBar.SetActive(false);
+            keyMashUI.SetActive(false);
+
             defeatPanel.SetActive(true);
+        }
         
         if(EnemySingleton.Instance?.top.GetComponent<SpinningTopHealthEnemy>().isDefeated == true)
+        {
+            precisionBar.SetActive(false);
+            keyMashUI.SetActive(false);
+
             winPanel.SetActive(true);
+        }
     }
 
     private void ManageMechanics()
     {
         if(PlayerSingleton.Instance?.top.GetComponent<SpinningTopHealthPlayer>().isDefeated == true) return;
+        if(EnemySingleton.Instance?.top.GetComponent<SpinningTopHealthEnemy>().isDefeated == true) return;
 
         if (PlayerSingleton.Instance?.top.GetRigidBody2D().angularVelocity < _velocityToMinigame)
             _showMinigame = true;
