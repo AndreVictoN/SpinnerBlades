@@ -1368,11 +1368,19 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "'UI Click Retro': https://pixabay.com/sound-effects/film-special-effects-ui-click-retro-514601/\n'Metal
-    Tap': https://pixabay.com/sound-effects/film-special-effects-metal-tap-105726/\n'waveplay
-    120bpm synth melodic sequence (jqs remix)': https://pixabay.com/sound-effects/musical-waveplay-120bpm-synth-melodic-sequence-jqs-remix-63850/\n'8-Bit
-    Moonlight Sonata Music Loop': https://pixabay.com/sound-effects/musical-8-bit-moonlight-sonata-music-loop-20436/\n'Lead
-    120 bpm': https://pixabay.com/sound-effects/musical-lead-120-bpm-248117/\n \n"
+  m_text: '''UI Click Retro'': https://pixabay.com/sound-effects/film-special-effects-ui-click-retro-514601/
+
+    ''Metal
+    Tap'': https://pixabay.com/sound-effects/film-special-effects-metal-tap-105726/
+
+    ''waveplay
+    120bpm synth melodic sequence (jqs remix)'': https://pixabay.com/sound-effects/musical-waveplay-120bpm-synth-melodic-sequence-jqs-remix-63850/
+
+    ''8-Bit
+    Moonlight Sonata Music Loop'': https://pixabay.com/sound-effects/musical-8-bit-moonlight-sonata-music-loop-20436/
+
+    ''play
+    up'': https://pixabay.com/music/video-games-play-up-172158/'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f4a15fe86c3ca842b48174adc146e06, type: 2}
   m_sharedMaterial: {fileID: 2793016197954277161, guid: 9f4a15fe86c3ca842b48174adc146e06, type: 2}

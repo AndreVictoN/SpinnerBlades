@@ -36,6 +36,8 @@ public abstract class SpinningTopHealthBase : MonoBehaviour
 
     public virtual void ReceiveDamage(float damage)
     {
+        if(EnemySingleton.Instance.top.defeated || PlayerSingleton.Instance.top.defeated) return;
+
         if (!canBeDamaged || damageTimer > 0) return;
         currentHealth -= damage;
         currentHealth = Mathf.Max(currentHealth, 0);
