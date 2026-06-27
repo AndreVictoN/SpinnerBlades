@@ -6,6 +6,7 @@ public class SpinningTopPlayer : SpinningTopBase
     public RuntimeAnimatorController controllerTop1;
     public RuntimeAnimatorController controllerTop2;
     public RuntimeAnimatorController controllerTop3;
+    public AudioSource crashSound;
 
     [SerializeField] private SpinningTopHealthPlayer _health;
     [SerializeField] private TextMeshProUGUI _hitsToDamageText;
@@ -133,6 +134,7 @@ public class SpinningTopPlayer : SpinningTopBase
         }
         else if (collision.gameObject.CompareTag("Enemy"))
         {
+            crashSound.Play();
             _pastVelocity = rb.angularVelocity;
             CheckDamage(collision);
         }
