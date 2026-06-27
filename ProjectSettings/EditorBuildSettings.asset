@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/MenuScene.unity
     guid: 7bf2c441387ab354ea3a1a3b09840112
   - enabled: 1
-    path: Assets/Scenes/ChooseLevelScene.unity
+    path: Assets/Scenes/ChooseTopScene.unity
     guid: f4fed6b3758494270942b07606cfdc9c
   - enabled: 1
     path: Assets/Scenes/Arena.unity
