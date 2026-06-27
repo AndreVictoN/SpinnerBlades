@@ -1850,9 +1850,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 08536410d6ca0ec4a80ea7b07d924590, type: 3}
+  m_Resource: {fileID: 8300000, guid: 03a712594470c5c409f9370ec6b9dc25, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.7
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -3753,7 +3753,7 @@ MonoBehaviour:
   controllerTop1: {fileID: 9100000, guid: 5c9c8fd90d7103346a31ba7e9f79aa98, type: 2}
   controllerTop2: {fileID: 9100000, guid: 18a2036c4e95bf4408f501077532febf, type: 2}
   controllerTop3: {fileID: 9100000, guid: 21a5372ad0be6754f95922ba0aefb9a1, type: 2}
-  crashSound: {fileID: 95235030}
+  crashSound: {fileID: 838960303}
   _health: {fileID: 1317441788}
   _hitsToDamageText: {fileID: 313899580}
 --- !u!95 &1317441785
@@ -5999,11 +5999,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 08536410d6ca0ec4a80ea7b07d924590, type: 3}
+  m_Resource: {fileID: 8300000, guid: 03a712594470c5c409f9370ec6b9dc25, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -6252,3 +6252,4 @@ SceneRoots:
   - {fileID: 915172269}
   - {fileID: 2050729099}
   - {fileID: 838960304}
+  - {fileID: 783466953}

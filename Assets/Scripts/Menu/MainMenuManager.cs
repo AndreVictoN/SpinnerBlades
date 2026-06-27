@@ -41,7 +41,6 @@ public class MainMenuManager : MonoBehaviour
 
     public void CloseGame()
     {
-        Debug.Log("Exit the game");
         Application.Quit();
     }
 }
