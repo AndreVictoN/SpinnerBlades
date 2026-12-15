@@ -1,3 +1,5 @@
+<img src="./SpinnerGifs/gifmenu.gif" width="50%" alt="Menu">
+
 # 💫 SpinnerBlades
 
 A spinning-top fighting game made in Unity for **[The Very Serious Juniper Dev Game Jam](https://itch.io/jam/theveryseriousjuniperdevgamejam)**, with the theme **"Spin to Win"**.
