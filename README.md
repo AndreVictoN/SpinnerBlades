@@ -46,7 +46,7 @@ You lose when your HP or speed reaches 0.
 **[NoVg1](https://itch.io/profile/novg1) ([Gabriel Novaga](https://github.com/Gabriel-Novaga))** - gameplay programming and game design:
 
 - Designed and built the UI
-- Developed mechanics including the health and damage systems, scenes transitions and power ups
+- Developed mechanics including the health and damage systems, scene transitions and power-ups
 - Selected sound assets to use in the game
 
 ## Technologies
