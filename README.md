@@ -1,4 +1,6 @@
-<img src="./SpinnerGifs/gifmenu.gif" width="50%" alt="Menu">
+<p align="center">
+  <img src="./SpinnerGifs/gifmenu.gif" width="40%" alt="Menu">
+</p>
 
 # 💫 SpinnerBlades
 
@@ -35,6 +37,13 @@ Quick-time events keep the fight active throughout: react in time to gain invinc
 - **R**: Press as soon as it appears to deal double damage
 
 You lose when your HP or speed reaches 0.
+
+## 📺 Videos
+
+<img src="./SpinnerGifs/gifselect.gif" width="40%" alt="Top Selection">
+<img src="./SpinnerGifs/gifbattle1.gif" width="40%" alt="Draco Top Battle">
+<img src="./SpinnerGifs/gifbattle2.gif" width="40%" alt="Mammo Top Battle">
+<img src="./SpinnerGifs/gifbattle3.gif" width="40%" alt="Killer Top Battle">
 
 ## 🏷 Roles
 
