@@ -12,7 +12,7 @@ Built in 7 days and published on itch.io, SpinnerBlades puts the player against 
 
 Each battle is decided by two resources: **HP** and **speed**. Landing hits damages your opponent, but every top is constantly losing spin, and if either your HP or your speed reaches zero, you lose.
 
-Quick-time events keep the fight active throughout: react in time to gain invincibility or deal double damage, mash to build up your spin, and press in time to determine your spin impulse before launching into the arena.
+Quick-time events keep the fight active throughout: react in time to gain invincibility or deal double damage, mash to build up your spin, and press in time to determine your spin impulse in the arena.
 
 ## 🧩 Features
 
@@ -28,7 +28,7 @@ Quick-time events keep the fight active throughout: react in time to gain invinc
 ## 🕹 How to Play
 
 - **SPACE**: Press when the precision bar appears to determine your spin impulse
-- **E**: Press repeatedly when prompted to increase your spin impulse
+- **E**: Press repeatedly when prompted to increase your spin
 - **Q**: Press as soon as it appears to become invincible for 3 seconds
 - **R**: Press as soon as it appears to deal double damage
 
