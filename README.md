@@ -8,13 +8,13 @@ Built in 7 days and published on itch.io, SpinnerBlades puts the player against 
 
 ---
 
-## About the Game
+## 💡 About the Game
 
 Each battle is decided by two resources: **HP** and **speed**. Landing hits damages your opponent, but every top is constantly losing spin, and if either your HP or your speed reaches zero, you lose.
 
 Quick-time events keep the fight active throughout: react in time to gain invincibility or deal double damage, mash to build up your spin, and press in time to determine your spin impulse before launching into the arena.
 
-## Features
+## 🧩 Features
 
 - Player vs. CPU spinning-top battles
 - 2D physics-based combat
@@ -25,7 +25,7 @@ Quick-time events keep the fight active throughout: react in time to gain invinc
 - HP and speed systems
 - Original 2D sprites created in Aseprite, combined with third-party assets
 
-## How to Play
+## 🕹 How to Play
 
 - **SPACE**: Press when the precision bar appears to determine your spin impulse
 - **E**: Press repeatedly when prompted to increase your spin impulse
@@ -34,7 +34,7 @@ Quick-time events keep the fight active throughout: react in time to gain invinc
 
 You lose when your HP or speed reaches 0.
 
-## Roles
+## 🏷 Roles
 
 **[Reviiz](https://reviiz.itch.io/) ([André Nascimento](https://github.com/AndreVictoN))** - gameplay programming and game design:
 
@@ -49,22 +49,22 @@ You lose when your HP or speed reaches 0.
 - Developed mechanics including the health and damage systems, scene transitions and power-ups
 - Selected sound assets to use in the game
 
-## Technologies
+## ⚙ Technologies
 
 - Unity
 - C#
 - Aseprite
 
-## Credits
+## 👥 Credits
 
 Developed by **[Reviiz](https://reviiz.itch.io/)** and **[NoVg1](https://itch.io/profile/novg1)**.
 
-### UI Assets
+### 🎨 UI Assets
 
 - "[Basic Pixel Health bar and Scroll bar](https://bdragon1727.itch.io/basic-pixel-health-bar-and-scroll-bar)" by BDragon1727
 - Font "[Ari-W9500](https://www.dafont.com/ari-w9500.font)" by Catterio Sylt
 
-### Songs and Sound Effects
+### 🎶 Songs and Sound Effects
 
 - "[UI Click Retro](https://pixabay.com/sound-effects/film-special-effects-ui-click-retro-514601/)" by SoundShelfStudio (Pixabay)
 - "[Metal Tap](https://pixabay.com/sound-effects/film-special-effects-metal-tap-105726/)" by Alteration (Pixabay)
