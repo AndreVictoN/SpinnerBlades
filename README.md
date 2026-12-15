@@ -40,11 +40,18 @@ Quick-time events keep the fight active throughout: react in time to gain invinc
 
 You lose when your HP or speed reaches 0.
 
-## 📺 Videos
+## 📺 Gameplay
 
+### Top Selection
 <img src="./SpinnerGifs/gifselect.gif" width="40%" alt="Top Selection">
+
+### DracoTop Battle
 <img src="./SpinnerGifs/gifbattle1.gif" width="40%" alt="Draco Top Battle">
+
+### MammoTop Battle (usually lasts longer)
 <img src="./SpinnerGifs/gifbattle2.gif" width="40%" alt="Mammo Top Battle">
+
+### KillerTop Battle
 <img src="./SpinnerGifs/gifbattle3.gif" width="40%" alt="Killer Top Battle">
 
 ## 🏷 Roles
